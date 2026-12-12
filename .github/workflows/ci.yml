@@ -82,7 +82,7 @@ jobs:
       - name: Install Rust (Linux self-hosted)
         uses: BTCDecoded/rust-ci/install-rust-toolchain@main
         with:
-          toolchain: 1.88.0
+          toolchain: 1.91.0
 
       - name: Regenerate lockfile for crates.io graph
         shell: bash
@@ -163,7 +163,7 @@ jobs:
         if: runner.os == 'Linux'
         uses: BTCDecoded/rust-ci/install-rust-toolchain@main
         with:
-          toolchain: 1.88.0
+          toolchain: 1.91.0
 
       - name: Install Rust (Windows)
         if: runner.os == 'Windows'
@@ -260,7 +260,7 @@ jobs:
         if: steps.gate.outputs.do_release == 'true'
         uses: BTCDecoded/rust-ci/install-rust-toolchain@main
         with:
-          toolchain: 1.88.0
+          toolchain: 1.91.0
 
       - name: Determine version
         if: steps.gate.outputs.do_release == 'true'

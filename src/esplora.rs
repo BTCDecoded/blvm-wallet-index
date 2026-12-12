@@ -9,6 +9,7 @@ use std::sync::Arc;
 use anyhow::Result;
 use blvm_node::rpc::rawtx::address_string_to_script_pubkey;
 use blvm_node::storage::database::Tree;
+use blvm_protocol::types::Network;
 use serde_json::{Value, json};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -67,7 +68,7 @@ pub fn response(tree: &dyn Tree, request: &str) -> (u16, &'static str, String) {
         if address.is_empty() || address.contains('/') {
             return (404, "text/plain", "not found".to_string());
         }
-        let script = match address_string_to_script_pubkey(address) {
+        let script = match address_string_to_script_pubkey(address, Network::Mainnet) {
             Ok(script) => script,
             Err(error) => return (400, "text/plain", error.to_string()),
         };
@@ -123,7 +124,7 @@ mod tests {
     const ADDRESS: &str = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4";
 
     fn script() -> Vec<u8> {
-        address_string_to_script_pubkey(ADDRESS).unwrap()
+        address_string_to_script_pubkey(ADDRESS, Network::Mainnet).unwrap()
     }
 
     fn coinbase(value: i64, script: &[u8]) -> Transaction {

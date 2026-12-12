@@ -2,7 +2,7 @@
 name = "blvm-wallet-index"
 version = "0.1.2"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.91"
 authors = ["Bitcoin Commons Contributors"]
 description = "Script history index module for blvm-node. Own database and Electrum history port."
 license = "MIT"
